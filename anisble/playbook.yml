@@ -1,0 +1,22 @@
+- name: Configure Droplet
+  hosts: droplets
+  become: true
+  tasks:
+    - name: Update apt repo and cache
+      apt:
+        update_cache: yes
+
+    - name: Install basic packages
+      apt:
+        name:
+          - git
+          - curl
+          - htop
+        state: present
+
+    - name: Create a deploy user
+      user:
+        name: deploy
+        groups: sudo
+        shell: /bin/bash
+        create_home: yes
